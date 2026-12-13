@@ -29,3 +29,9 @@ All JavaScript files passed Node syntax checks. Headless Chromium loaded the act
 ## Interface refinements
 
 `guide-links.js` provides compact specialization guide buttons, stat summaries, practice guidance, a pre-raid upgrade roadmap and farming resources. The uploaded Skyborne portrait is bundled in `assets/skyborne.webp` and used for both factions. Discipline Priest uses the class guide directory because Method has no linked Discipline guide in its index. The existing detailed rotation notes remain in `combat-library.js` for future editing.
+
+## Equipment screens
+The BiS tab includes two 17-slot progression loadouts, using the eight Tier 0 or Tier 0.5 dungeon pieces and shared non-set pre-raid targets. The original published BiS checklist is retained. Tier pieces have independent acquisition tracking.
+
+## Profession selector fix
+Profession buttons now safely escape their click-handler attributes. The class pairing is informational only. Browser regression tests click every standard profession in all three modes.

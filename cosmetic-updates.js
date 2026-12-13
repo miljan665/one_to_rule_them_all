@@ -11,7 +11,7 @@ const SPEC_ICONS={
 };
 function specIconName(cls,specName){return SPEC_ICONS[cls]?.[specName]||ci(cls)}
 function selectorButtonMarkup({iconName,label,meta,active,onclick,extraClass=''}){
-  return `<button class="icon-choice ${active?'active selected':''} ${extraClass}" onclick="${onclick}" type="button">${icon(iconName)}<b>${esc(label)}</b>${meta?`<small>${esc(meta)}</small>`:''}</button>`;
+  return `<button class="icon-choice ${active?'active selected':''} ${extraClass}" onclick="${esc(onclick)}" aria-pressed="${active?'true':'false'}" type="button">${icon(iconName)}<b>${esc(label)}</b>${meta?`<small>${esc(meta)}</small>`:''}</button>`;
 }
 function specSelectorMarkup(){
   const cls=CLASSES[state.cls]; if(!cls) return '';
@@ -19,7 +19,7 @@ function specSelectorMarkup(){
 }
 function professionSelectorMarkup(){
   const names=Object.keys(PROFS).filter(x=>x!=='Lockpicking'||state.cls==='Rogue');
-  return `<div class="selector-shell selector-shell-inline"><div class="selector-label">Profession</div><div class="icon-selector profession-selector">${names.map(name=>selectorButtonMarkup({iconName:PROFS[name][0],label:name,meta:PROFS[name][1],active:name===state.prof,onclick:`profession(${JSON.stringify(name)})`,extraClass:'compact'})).join('')}</div></div>`;
+  return `<div class="selector-shell selector-shell-inline"><div class="selector-label">Profession</div><div class="icon-selector profession-selector">${names.map(name=>selectorButtonMarkup({iconName:PROFS[name][0],label:name,meta:null,active:name===state.prof,onclick:`profession(${JSON.stringify(name)})`,extraClass:'compact'})).join('')}</div></div>`;
 }
 function applyCosmeticUpgrades(){
   document.body.dataset.class=(state.cls||'').toLowerCase();
