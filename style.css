@@ -92,3 +92,7 @@ body a:is([href^="https://"],[href^="http://"]).primary {display:inline-flex;ali
 body a:is([href^="https://"],[href^="http://"]):is(.primary,.guide-button,.resource,[data-prof-resource],[data-talent-link],[data-farm-resource]):hover,
 body a:is([href^="https://"],[href^="http://"]):is(.primary,.guide-button,.resource,[data-prof-resource],[data-talent-link],[data-farm-resource]):focus-visible {color:var(--guide-ink);border-color:var(--guide-ink);text-decoration:underline;text-underline-offset:3px;}
 @media(max-width:620px){body a:is([href^="https://"],[href^="http://"]).primary{display:flex;width:100%;}}
+
+/* Always-visible equipment acquisition information. */
+.gear-tile b .gear-source{display:inline;font-weight:400;color:var(--ink);font-size:.92em;line-height:1.45;overflow-wrap:anywhere;}
+.gear-tile{height:auto;}

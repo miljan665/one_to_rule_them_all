@@ -66,4 +66,8 @@ with sync_playwright() as p:
    assert 'Suggested pairing for Shaman: Herbalism + Alchemy' in page.locator('#app').inner_text()
  assert not errors, errors
  print('36 real profession icon clicks across all three modes passed')
+ page.set_viewport_size({'width':390,'height':844})
+ result=page.evaluate("""()=>{let checked=0;for(const faction of ['Alliance','Horde'])for(const cls of Object.keys(CLASSES)){state.faction=faction;state.cls=cls;state.race=Object.keys(RACES[faction])[0];state.tab=3;for(let i=0;i<CLASSES[cls].specs.length;i++){state.spec=i;render();for(const t of [0,1])for(const [j,r] of tierTargets(t).entries()){const e=document.querySelector(`[data-tier-slot='${t}:${j}']`);if(!e||e.hasAttribute('title')||!e.textContent.includes(r.name)|| (r.name!=='—'&&!e.querySelector('.gear-source')?.textContent.includes(r.source.replace(/ • /g,' - '))))throw Error(cls+' '+i+' '+t+' '+j);checked++;}if(document.documentElement.scrollWidth>innerWidth)throw Error('mobile overflow '+cls);}}return checked;}""")
+ print('Visible gear sources checked:',result)
+ assert not errors,errors
  b.close()
